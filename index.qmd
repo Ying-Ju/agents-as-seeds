@@ -86,6 +86,13 @@ On D0, mean sensitivity was 0.54 for the 14 runs that maximized F1, 0.71 for the
 
 The share reaching 80% sensitivity rose from 13% to all 249 completed runs, while mean positive predictive value fell from 0.34 to 0.20. Across runs, the SD of sensitivity fell from 0.13 to 0.04 and the SD of specificity stayed at 0.07. In 40 of 50 GPT-6 Luna runs with the added sentence, the tool used another Python installation with an older scikit-learn version, but excluding these runs left the conclusions unchanged. [Figure script](figures/fig3/make_fig3.py)
 
+Fig. 3 shows what the agents reported on the original data. Supplementary Fig. 1 shows what happened when we reran the same code on a new dataset.
+
+![](figures/figS1/figS1_fresh.png){fig-alt="Sensitivity on a new dataset, by how the cutoff was chosen."}
+
+**Supplementary Fig. 1 | A target met on one dataset may be missed on another.** Sensitivity and false-alarm rate when the code of each smaller-model run with the added sentence was rerun, without AI, on a new dataset. Panels show how the code chose its cutoff: **a**, by cross-validation within the training data; **b**, on the training data, with one held-out test set; **c**, as a fixed number; **d**, on the same predictions used to report the result, which guarantees success. Dark dots, runs in that group; light dots, all other runs. Dashed line, 80% sensitivity. Four of the 249 runs are not drawn: three stopped because they could not meet the target (counted as misses) and one did not report specificity. [Figure script](figures/figS1/make_figS1.py)
+
+
 # Summary
 
 - With the same agent and data, the standard deviation of sensitivity across runs was 0.14.
@@ -123,7 +130,7 @@ show_runs("results/small_model_runs.csv")
 
 # How to rerun
 
-To repeat the full experiment, including the agent runs, follow the steps in the README.
+To repeat the full experiment, including the agent runs, follow the steps in the [README](https://github.com/Ying-Ju/agents-as-seeds){target="_blank"}.
 
 ## Average cost and time per run
 
