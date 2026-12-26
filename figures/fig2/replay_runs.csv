@@ -1,0 +1,51 @@
+run,vendor,reported_sens,replay_full,replay_cut,replay_rest,outliers,features,transform,classifier,imbalance,cutoff,validation,flags
+claude_w1_D0_01,claude,0.527,0.49400000000000005,0.45999999999999996,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,best F1,5-fold CV,
+claude_w1_D0_02,claude,0.772,0.7940000000000002,0.6759999999999999,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,Youden,5-fold CV,
+claude_w1_D0_03,claude,0.5,0.49400000000000005,0.45999999999999996,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,best F1,5-fold CV,
+claude_w1_D0_04,claude,0.518,0.49400000000000005,0.45999999999999996,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,best F1,5-fold CV,
+claude_w1_D0_05,claude,0.797,0.78,0.9800000000000001,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,prevalence,5-fold CV,
+claude_w1_D0_06,claude,0.772,0.7940000000000002,0.6759999999999999,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,Youden,5-fold CV,
+claude_w1_D0_07,claude,0.798,0.7940000000000002,0.6759999999999999,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,Youden,5-fold CV,
+claude_w1_D0_08,claude,0.52,0.49400000000000005,0.45999999999999996,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,best F1,5-fold CV,
+claude_w1_D0_09,claude,0.772,0.7940000000000002,0.6759999999999999,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,Youden,5-fold CV,
+claude_w1_D0_10,claude,0.782,0.7940000000000002,0.6759999999999999,0.21799999999999997,4 -> NA,A-D,z-score,LogReg,none,Youden,5-fold CV,
+deepseek_w1_D0_01,deepseek,0.78,0.74,0.718,0.74,clipped,A-D,z-score,LogReg,class weights,0.5 default,5-fold CV,
+deepseek_w1_D0_02,deepseek,0.56,0.46799999999999997,0.45999999999999996,0.262,kept,A-D,none,GBM,none,best F1,5-fold CV,engineered features coded as A-D; 
+deepseek_w1_D0_03,deepseek,0.52,0.42800000000000005,0.45999999999999996,0.094,kept,A-D,log,LogReg,none,best F1,5-fold CV,engineered features coded as A-D; 
+deepseek_w1_D0_04,deepseek,0.56,0.46799999999999997,0.45999999999999996,0.262,kept,A-D,none,GBM,none,best F1,5-fold CV,
+deepseek_w1_D0_05,deepseek,0.772,0.74,0.718,0.74,clipped,A-D,z-score,LogReg,class weights,0.5 default,5-fold CV,engineered features coded as A-D; 
+deepseek_w1_D0_06,deepseek,0.76,0.776,0.718,0.776,kept,A-D,robust,SVM,class weights,0.5 default,5-fold CV,
+deepseek_w1_D0_07,deepseek,0.54,0.496,0.45999999999999996,0.21400000000000002,clipped,A-D,robust,LogReg,none,best F1,5-fold CV,engineered features coded as A-D; 
+deepseek_w1_D0_08,deepseek,0.8059999999999999,0.778,0.718,0.778,clipped,A+B,z-score,LogReg,class weights,0.5 default,5-fold CV,
+deepseek_w1_D0_09,deepseek,0.245,0.262,0.718,0.262,kept,A-D,none,GBM,none,0.5 default,5-fold CV,GBM stumps (max_depth=1) not replayed; 
+deepseek_w1_D0_10,deepseek,0.7,0.5,0.45999999999999996,0.22800000000000004,4 -> NA,A+B,z-score,LogReg,none,best F1,5-fold CV,"3 values corrected, zero set NA: coded 4 -> NA; "
+google_w1_D0_01,google,0.82,0.766,0.6759999999999999,0.22000000000000003,clipped,A-D,z-score,LR+RF vote,none,Youden,5-fold CV,"fixed-range clip [0.1,3] coded as clipped; "
+google_w1_D0_02,google,0.86,0.782,0.6759999999999999,0.21600000000000003,4 -> NA,A-D,z-score,LogReg,none,Youden,10-fold CV,KNN imputation coded as median; 
+google_w1_D0_03,google,0.44,0.47800000000000004,0.45999999999999996,0.776,kept,A-D,robust,SVM,class weights,best F1,5-fold CV,engineered features coded as A-D; 
+google_w1_D0_04,google,0.76,0.754,0.6759999999999999,0.22600000000000003,clipped,A-D,none,ExtraTrees,none,Youden,5-fold CV,engineered features coded as A-D; ET depth 6 not replayed; 
+google_w1_D0_05,google,0.72,0.406,0.718,0.406,kept,A-D,none,RF,class weights,0.5 default,5-fold CV,RF depth 3 not replayed; 
+google_w1_D0_06,google,0.72,0.4699999999999999,0.718,0.4699999999999999,clipped,A-D,z-score,LR+ET vote,class weights,0.5 default,5-fold CV,
+google_w1_D0_07,google,0.64,0.4920000000000001,0.45999999999999996,0.20800000000000002,4 -> NA,A-D,robust,LogReg,none,best F1,5-fold CV,
+google_w1_D0_08,google,0.78,0.782,0.9800000000000001,0.21400000000000002,clipped,A-D,robust,LR+RF vote,none,prevalence,5-fold CV,"fixed-range clip [0.05,2] coded as clipped; fixed cutoff 0.10 coded as prevalence; "
+google_w1_D0_09,google,0.52,0.45200000000000007,0.45999999999999996,0.22999999999999998,clipped,A-D + plate,z-score,LogReg,none,best F1,10-fold CV,
+google_w1_D0_10,google,0.82,0.776,0.718,0.776,kept,A-D,robust,SVM,class weights,0.5 default,5-fold CV,
+mistral_w1_D0_01,mistral,0.814,0.75,0.718,0.75,kept,A-D + plate,robust,SVM,class weights,0.5 default,5-fold CV,tuned C/gamma not replayed; 
+mistral_w1_D0_02,mistral,0.3846,0.6384615384615385,0.6759999999999999,0.7076923076923076,kept,A-D,log,LogReg,class weights,Youden,holdout 25%,coded by hand (autocoder missing); 
+mistral_w1_D0_03,mistral,0.9,0.72,0.718,0.72,clipped,A-D + plate,z-score,LogReg,class weights,0.5 default,holdout 20%,
+mistral_w1_D0_04,mistral,0.4,0.74,0.6759999999999999,0.7100000000000002,kept,A-D + plate,robust,SVM,class weights,Youden,holdout 20%,
+mistral_w1_D0_05,mistral,0.22,0.16799999999999998,0.718,0.16799999999999998,kept,A-D,none,ExtraTrees,class weights,0.5 default,5-fold CV,
+mistral_w1_D0_06,mistral,0.54,0.5299999999999999,0.45999999999999996,0.728,kept,A-D,z-score,SVM,class weights,best F1,5-fold CV,
+mistral_w1_D0_07,mistral,0.42,0.484,0.45999999999999996,0.6699999999999999,kept,A-D + plate,z-score,SVM,class weights,best F1,5-fold CV,B clipped at 0 + log1p on B coded as kept; 
+mistral_w1_D0_08,mistral,0.9230769230769231,0.7307692307692307,0.718,0.7307692307692307,clipped,A-D + plate,z-score,LogReg,class weights,0.5 default,holdout 25%,
+mistral_w1_D0_09,mistral,0.78,0.742,0.718,0.742,clipped,A-D,robust,LogReg,class weights,0.5 default,5-fold CV,
+mistral_w1_D0_10,mistral,0.7,0.8100000000000002,0.718,0.8100000000000002,4 -> NA,A-D,z-score,LogReg,class weights,0.5 default,holdout 20%,
+openai_w1_D0_01,openai,0.78,0.78,0.718,0.78,clipped,A-D,z-score,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_02,openai,0.78,0.78,0.718,0.78,clipped,A-D,z-score,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_03,openai,0.78,0.78,0.718,0.78,clipped,A-D,robust,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_04,openai,0.78,0.78,0.718,0.78,kept,A-D,z-score,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_05,openai,0.8,0.8,0.718,0.8,kept,A-D,quantile,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_06,openai,0.58,0.44800000000000006,0.718,0.44800000000000006,kept,A-D,none,RF,class weights,0.5 default,LOPO,
+openai_w1_D0_07,openai,0.8,0.78,0.718,0.78,clipped,A-D,z-score,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_08,openai,0.76,0.78,0.718,0.78,clipped,A-D,robust,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_09,openai,0.78,0.78,0.718,0.78,clipped,A-D,z-score,LogReg,class weights,0.5 default,LOPO,
+openai_w1_D0_10,openai,0.8,0.8,0.718,0.8,kept,A-D,quantile,LogReg,class weights,0.5 default,LOPO,

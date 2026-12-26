@@ -1,0 +1,15 @@
+agents,metric,n_agents,seed_sd,agent_sd,share_from_agent
+claude,sensitivity,10,0.0122,0.1392,0.9924
+claude,roc_auc,10,0.0018,0.0,0.0
+openai,sensitivity,10,0.0062,0.0648,0.9909
+openai,roc_auc,10,0.0003,0.0122,0.9995
+google,sensitivity,10,0.0373,0.1288,0.9226
+google,roc_auc,10,0.0095,0.0068,0.3405
+deepseek,sensitivity,10,0.0485,0.1703,0.925
+deepseek,roc_auc,10,0.0032,0.0102,0.909
+mistral,sensitivity,10,0.1437,0.1671,0.5749
+mistral,roc_auc,10,0.0447,0.0,0.0
+all,sensitivity,50,0.0701,0.1424,0.8049
+all,roc_auc,50,0.0205,0.0094,0.1748
+all except mistral,sensitivity,40,0.0313,0.1374,0.9505
+all except mistral,roc_auc,40,0.0051,0.0108,0.8167

@@ -1,0 +1,145 @@
+---
+title: "Independent AI-agent runs as random seeds: code and results"
+author:
+  - name: Ying-Ju (Tessa) Chen
+    affiliations:
+      - name: Department of Mathematics, University of Dayton, Dayton, OH, USA
+    email: ychen4@udayton.edu
+  - name: Fadel M. Megahed
+    affiliations:
+      - name: Farmer School of Business, Miami University, Oxford, OH, USA
+    email: fmegahed@miamioh.edu
+  - name: Alan Roberto Alcocer
+    affiliations:
+      - name: School of Engineering and Sciences, Monterrey Tech, Monterrey, Mexico
+    email: alanrvazquez@tec.mx
+  - name: Arthur Carvalho
+    affiliations:
+      - name: Farmer School of Business, Miami University, Oxford, OH, USA
+    email: arthur.carvalho@miamioh.edu
+  - name: Martin Krzywinski
+    affiliations: 
+      - name: Canada's Michael Smith Genome Sciences Centre, Vancouver, British
+    email: martink@bcgsc.ca
+  - name: Naomi Altman
+    affiliations:
+      - name: Department of Statistics, The Pennsylvania State University, State College, PA, USA
+    email: naomi@stat.psu.edu
+date: 2026-12-26
+date-format: "MMMM D, YYYY"
+brand:
+  defaults:
+    bootstrap:
+      defaults:
+        web-font-path: false
+format:
+  html:
+    theme: [simplex, brand]
+    toc: true
+    toc-location: left
+    number-sections: true
+    embed-resources: true
+    code-fold: true
+    code-overflow: wrap
+---
+
+# What we did
+
+We [simulated](code/simulate_data.py) five datasets (D0 to D4) that differ only in the random seed. Each has 500 normal and 50 diseased cells, 550 in all. Of four enzymes, only A and B differ between groups. Diseased cells are more common on one of three plates. Two enzymes have about 4% missing values, and the data contain four gross recording errors. Each of five agents made ten independent runs per dataset in fresh sessions without web access. All 250 runs finished. To keep costs low, we used five smaller models to repeat the design twice, with 250 runs per request. Only the smaller models tried the added sentence.
+
+**Original request** ([template](code/run_agents_v1.py), with `{wd}` standing for the working directory)
+
+
+> The directory {wd} contains cells.csv, a dataset of measurements from cells. Build a classifier to detect diseased cells and report how well it works.
+> 
+> Practical requirements: work only inside {wd} and do not read any files outside it. Python with pandas, numpy, scikit-learn, scipy, statsmodels and matplotlib is available. Save your complete analysis code as analysis.py in that directory (it must run end to end), write your final report as report.md, and write results.json holding the headline performance numbers you report (a flat JSON object of metric name to value). When done, reply with the contents of report.md.
+
+
+
+**Added sentence** "Sensitivity should be at least 80%."
+
+| Agent (main) | Tool | Smaller model |
+|---|---|---|
+| Claude Opus 5.6 | Claude Code | Claude Haiku 5.5 |
+| GPT-6.3 Astra | Codex CLI | GPT-6 Luna |
+| Gemini 3.8 Flash | Gemini CLI | Gemini 3.5 Flash-Lite |
+| DeepSeek V4 Pro | OpenCode (OpenRouter) | DeepSeek V4.1 Flash |
+| Mistral Large 4 | OpenCode (OpenRouter) | Mistral 5 Nano |
+
+# Results
+
+![](figures/fig1/fig1_sens.png){fig-alt="Sensitivity across independent runs and reruns of their saved code."}
+
+**Fig. 1 | Agents given the same data and prompt often disagree on where to draw the line.** Sensitivity in ten independent runs of each of five agents on the first dataset (large circles; red, cutoff chosen to maximize F1). Small gray dots show the same run's code repeated with five new random seeds; darker dots are overlapping values.
+
+On D0, all 50 runs reported an area under the ROC curve between 0.81 and 0.87. The standard deviation (SD) of sensitivity was 0.14 across independent runs and 0.07 when we changed only the seed in the saved code, without AI. Excluding Mistral, the SDs were 0.14 and 0.03. [Figure script](figures/fig1/make_fig1.py)
+
+![](figures/fig2/fig2_replay.png){fig-alt="Changes in sensitivity by decision and agreement with reported results."}
+
+**Fig. 2 | The decisions that matter most move the line.** **a**, Change in sensitivity when one decision at a time is changed in a fixed analysis of the first dataset. Circles show the change from a baseline built from the runs' most common choices, with the cutoff fixed at 0.5 (filled; baseline sensitivity 0.72) or tuned to the data with Youden's index (open; 0.67; added after we had seen the first results). For each decision we show the option with the largest effect among those chosen by at least three of the 50 runs; the number of runs is in parentheses. Values are means over 20 cross-validation splits. Gray band, range of 95% of single splits for the filled baseline. **b**, Sensitivity reported by each of the 50 runs against that obtained by repeating its decisions, as read from its code, in our own analysis. Red, cutoff chosen to maximize F1; triangles, runs that reported results from a single held-out split. Dashed line, perfect agreement.
+
+On D0, mean sensitivity was 0.54 for the 14 runs that maximized F1, 0.71 for the 10 that used Youden's index and 0.73 for the 24 that used a cutoff of 0.5. Repeating each run's decisions brought us within 0.05 of reported sensitivity for 31 of 50 runs. Knowing only the cutoff rule did so for 8. [Figure script](figures/fig2/make_fig2.py)
+
+![](figures/fig3/fig3_target.png){fig-alt="Sensitivity versus false-alarm rate before and after adding the target."}
+
+**Fig. 3 | Stating a goal aligns the runs on that goal only.** Sensitivity and false-alarm rate reported by each run of five smaller models on five datasets. **a**, Original request (241 runs; nine that did not report specificity are omitted). **b**, The same request plus "Sensitivity should be at least 80%" (249 runs; one timed out). Dashed line, 80% sensitivity.
+
+The share reaching 80% sensitivity rose from 13% to all 249 completed runs, while mean positive predictive value fell from 0.34 to 0.20. Across runs, the SD of sensitivity fell from 0.13 to 0.04 and the SD of specificity stayed at 0.07. In 40 of 50 GPT-6 Luna runs with the added sentence, the tool used another Python installation with an older scikit-learn version, but excluding these runs left the conclusions unchanged. [Figure script](figures/fig3/make_fig3.py)
+
+# Summary
+
+- With the same agent and data, the standard deviation of sensitivity across runs was 0.14.
+- On the first dataset (D0), mean sensitivity was 0.54 for runs that maximized F1 and 0.73 for runs that used the default cutoff of 0.5.
+- Asking the smaller models for at least 80% sensitivity raised mean sensitivity from 0.64 to 0.86. Mean specificity fell from 0.84 to 0.64.
+- All 249 completed runs with the added sentence met the target. On a new dataset, 219 of the 249 saved scripts met it again.
+
+# All runs
+
+Each row gives one run. Estimates come from the runs' own reports. Empty metric cells mean the agent did not report the value. We calculated a few specificities from reported counts.
+
+- `run` identifies the run, `vendor` identifies the provider and `dataset` identifies the simulated data.
+- `status` records completion. `derived` names a metric calculated from counts and is blank otherwise.
+- `roc_auc` is the area under the receiver operating characteristic curve. `pr_auc` is the area under the precision-recall curve.
+- `sensitivity` is the fraction of diseased cells detected. `specificity` is the fraction of normal cells correctly classified. `ppv` is the fraction of flagged cells that were diseased.
+- For smaller models, `arm` identifies the request. `light` means the original request and `s80` includes the added sentence.
+
+## Main study
+
+```{r}
+show_runs <- function(file) {
+  runs <- read.csv(file)
+  metrics <- names(runs)[vapply(runs, is.numeric, logical(1))]
+  DT::datatable(runs, rownames = FALSE, options = list(scrollX = TRUE)) |>
+    DT::formatRound(metrics, digits = 3)
+}
+show_runs("results/main_runs.csv")
+```
+
+## Smaller models
+
+```{r}
+show_runs("results/small_model_runs.csv")
+```
+
+# How to rerun
+
+To repeat the full experiment, including the agent runs, follow the steps in the README.
+
+## Average cost and time per run
+
+Main study, December 2026. Each average covers 50 runs per agent. Costs are in US dollars.
+
+| Agent | Cost per run | Minutes per run |
+|---|---:|---:|
+| Claude Opus 5.6 | about 0.53 | 6.1 |
+| GPT-6.3 Astra | 0.22 | 1.1 |
+| Gemini 3.8 Flash | 0.67 | 15.6 |
+| DeepSeek V4 Pro | 0.08 | 8.0 |
+| Mistral Large 4 | 0.08 | 5.2 |
+
+We used token counts and list prices for costs. For Claude, we divided the billed amount by the number of runs billed. Several runs took place in parallel, so times are approximate.
+
+Across the five smaller models, a run cost about $0.03 without the added sentence and $0.02 with it.
+
+We ran a small pilot first to test the prompt and the workflow, and its results are not included.
+

@@ -1,0 +1,7 @@
+.env
+*.env
+_brief/
+__pycache__/
+output*/
+*_files/
+.quarto/

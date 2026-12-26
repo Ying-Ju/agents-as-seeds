@@ -1,0 +1,9 @@
+{
+ "outliers": "kept",
+ "features": "A-D",
+ "transform": "z-score",
+ "classifier": "LogReg",
+ "imbalance": "class weights",
+ "cutoff": "0.5 default",
+ "validation": "5-fold CV"
+}

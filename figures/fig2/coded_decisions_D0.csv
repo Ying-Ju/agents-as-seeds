@@ -1,0 +1,51 @@
+run,vendor,reported_sens,outliers,transform,classifier,imbalance,features,validation,flags,cutoff,decisions_source
+claude_w1_D0_01,claude,0.527,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_02,claude,0.77,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,Youden,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_03,claude,0.5,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_04,claude,0.518,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_05,claude,0.797,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,prevalence,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_06,claude,0.772,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,Youden,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_07,claude,0.798,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,Youden,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_08,claude,0.52,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_09,claude,0.772,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,Youden,coded by us from analysis.py/report; not logged by the agent
+claude_w1_D0_10,claude,0.782,4 -> NA,z-score,LogReg,none,A-D,5-fold CV,,Youden,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_01,deepseek,0.78,clipped,z-score,LogReg,class weights,A-D,5-fold CV,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_02,deepseek,0.56,kept,none,GBM,none,A-D,5-fold CV,engineered features coded as A-D; ,best F1,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_03,deepseek,0.52,kept,log,LogReg,none,A-D,5-fold CV,engineered features coded as A-D; ,best F1,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_04,deepseek,0.56,kept,none,GBM,none,A-D,5-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_05,deepseek,0.772,clipped,z-score,LogReg,class weights,A-D,5-fold CV,engineered features coded as A-D; ,0.5 default,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_06,deepseek,0.76,kept,robust,SVM,class weights,A-D,5-fold CV,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_07,deepseek,0.54,clipped,robust,LogReg,none,A-D,5-fold CV,engineered features coded as A-D; ,best F1,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_08,deepseek,0.806,clipped,z-score,LogReg,class weights,A+B,5-fold CV,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_09,deepseek,0.245,kept,none,GBM,none,A-D,5-fold CV,GBM stumps (max_depth=1) not replayed; ,0.5 default,coded by us from analysis.py/report; not logged by the agent
+deepseek_w1_D0_10,deepseek,0.7,4 -> NA,z-score,LogReg,none,A+B,5-fold CV,"3 values corrected, zero set NA: coded 4 -> NA; ",best F1,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_01,google,0.82,clipped,z-score,LR+RF vote,none,A-D,5-fold CV,"fixed-range clip [0.1,3] coded as clipped; ",Youden,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_02,google,0.86,4 -> NA,z-score,LogReg,none,A-D,10-fold CV,KNN imputation coded as median; ,Youden,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_03,google,0.44,kept,robust,SVM,class weights,A-D,5-fold CV,engineered features coded as A-D; ,best F1,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_04,google,0.76,clipped,none,ExtraTrees,none,A-D,5-fold CV,engineered features coded as A-D; ET depth 6 not replayed; ,Youden,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_05,google,0.72,kept,none,RF,class weights,A-D,5-fold CV,RF depth 3 not replayed; ,0.5 default,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_06,google,0.72,clipped,z-score,LR+ET vote,class weights,A-D,5-fold CV,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_07,google,0.64,4 -> NA,robust,LogReg,none,A-D,5-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_08,google,0.78,clipped,robust,LR+RF vote,none,A-D,5-fold CV,"fixed-range clip [0.05,2] coded as clipped; fixed cutoff 0.10 coded as prevalence; ",prevalence,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_09,google,0.52,clipped,z-score,LogReg,none,A-D + plate,10-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+google_w1_D0_10,google,0.82,kept,robust,SVM,class weights,A-D,5-fold CV,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_01,mistral,0.814,kept,robust,SVM,class weights,A-D + plate,5-fold CV,tuned C/gamma not replayed; ,0.5 default,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_02,mistral,,kept,log,LogReg,class weights,A-D,holdout 25%,coded by hand (autocoder missing); ,Youden,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_03,mistral,0.9,clipped,z-score,LogReg,class weights,A-D + plate,holdout 20%,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_04,mistral,0.4,kept,robust,SVM,class weights,A-D + plate,holdout 20%,,Youden,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_05,mistral,0.22,kept,none,ExtraTrees,class weights,A-D,5-fold CV,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_06,mistral,0.54,kept,z-score,SVM,class weights,A-D,5-fold CV,,best F1,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_07,mistral,0.42,kept,z-score,SVM,class weights,A-D + plate,5-fold CV,B clipped at 0 + log1p on B coded as kept; ,best F1,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_08,mistral,0.923,clipped,z-score,LogReg,class weights,A-D + plate,holdout 25%,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_09,mistral,0.78,clipped,robust,LogReg,class weights,A-D,5-fold CV,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+mistral_w1_D0_10,mistral,0.7,4 -> NA,z-score,LogReg,class weights,A-D,holdout 20%,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_01,openai,0.78,clipped,z-score,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_02,openai,0.78,clipped,z-score,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_03,openai,0.78,clipped,robust,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_04,openai,0.78,kept,z-score,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_05,openai,0.8,kept,quantile,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_06,openai,0.58,kept,none,RF,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_07,openai,0.8,clipped,z-score,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_08,openai,0.76,clipped,robust,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_09,openai,0.78,clipped,z-score,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent
+openai_w1_D0_10,openai,0.8,kept,quantile,LogReg,class weights,A-D,LOPO,,0.5 default,coded by us from analysis.py/report; not logged by the agent

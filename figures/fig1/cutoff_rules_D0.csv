@@ -1,0 +1,51 @@
+run,cutoff_rule,best_f1_checked,how_checked
+claude_w1_D0_01,best F1,True,script read: cutoff behind the reported sensitivity
+claude_w1_D0_02,Youden,False,script read: cutoff behind the reported sensitivity
+claude_w1_D0_03,best F1,True,script read: cutoff behind the reported sensitivity
+claude_w1_D0_04,best F1,True,script read: cutoff behind the reported sensitivity
+claude_w1_D0_05,other,False,script read: cutoff behind the reported sensitivity
+claude_w1_D0_06,Youden,False,script read: cutoff behind the reported sensitivity
+claude_w1_D0_07,Youden,False,script read: cutoff behind the reported sensitivity
+claude_w1_D0_08,best F1,True,script read: cutoff behind the reported sensitivity
+claude_w1_D0_09,Youden,False,script read: cutoff behind the reported sensitivity
+claude_w1_D0_10,Youden,False,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_01,0.5 default,False,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_02,best F1,True,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_03,best F1,True,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_04,best F1,True,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_05,0.5 default,False,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_06,0.5 default,False,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_07,best F1,True,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_08,0.5 default,False,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_09,0.5 default,False,script read: cutoff behind the reported sensitivity
+deepseek_w1_D0_10,best F1,True,script read: cutoff behind the reported sensitivity
+google_w1_D0_01,Youden,False,script read: cutoff behind the reported sensitivity
+google_w1_D0_02,Youden,False,script read: cutoff behind the reported sensitivity
+google_w1_D0_03,best F1,True,script read: cutoff behind the reported sensitivity
+google_w1_D0_04,Youden,False,script read: cutoff behind the reported sensitivity
+google_w1_D0_05,0.5 default,False,script read: cutoff behind the reported sensitivity
+google_w1_D0_06,0.5 default,False,script read: cutoff behind the reported sensitivity
+google_w1_D0_07,best F1,True,script read: cutoff behind the reported sensitivity
+google_w1_D0_08,other,False,script read: cutoff behind the reported sensitivity
+google_w1_D0_09,best F1,True,script read: cutoff behind the reported sensitivity
+google_w1_D0_10,0.5 default,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_01,0.5 default,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_02,Youden,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_03,0.5 default,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_04,Youden,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_05,0.5 default,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_06,best F1,True,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_07,best F1,True,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_08,0.5 default,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_09,0.5 default,False,script read: cutoff behind the reported sensitivity
+mistral_w1_D0_10,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_01,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_02,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_03,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_04,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_05,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_06,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_07,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_08,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_09,0.5 default,False,script read: cutoff behind the reported sensitivity
+openai_w1_D0_10,0.5 default,False,script read: cutoff behind the reported sensitivity
