@@ -9,7 +9,7 @@ author:
     affiliations:
       - name: Farmer School of Business, Miami University, Oxford, OH, USA
     email: fmegahed@miamioh.edu
-  - name: Alan Roberto Alcocer
+  - name: Alan Roberto Vázquez Alcocer
     affiliations:
       - name: School of Engineering and Sciences, Monterrey Tech, Monterrey, Mexico
     email: alanrvazquez@tec.mx
@@ -19,7 +19,7 @@ author:
     email: arthur.carvalho@miamioh.edu
   - name: Martin Krzywinski
     affiliations: 
-      - name: Canada's Michael Smith Genome Sciences Centre, Vancouver, British
+      - name: Canada's Michael Smith Genome Sciences Centre, Vancouver, BC, Canada
     email: martink@bcgsc.ca
   - name: Naomi Altman
     affiliations:
@@ -72,7 +72,7 @@ We [simulated](code/simulate_data.py) five datasets (D0 to D4) that differ only 
 
 **Fig. 1 | Agents given the same data and prompt often disagree on where to draw the line.** Sensitivity in ten independent runs of each of five agents on the first dataset (large circles; red, cutoff chosen to maximize F1). Small gray dots show the same run's code repeated with five new random seeds; darker dots are overlapping values.
 
-On D0, all 50 runs reported an area under the ROC curve between 0.81 and 0.87. The standard deviation (SD) of sensitivity was 0.14 across independent runs and 0.07 when we changed only the seed in the saved code, without AI. Excluding Mistral, the SDs were 0.14 and 0.03. [Figure script](figures/fig1/make_fig1.py)
+On D0, all 50 runs reported an area under the ROC curve between 0.81 and 0.87. For the same agent, the standard deviation (SD) of sensitivity was 0.14 across independent runs, after removing the part due to the seed, and 0.07 when we changed only the seed in the saved code, without AI. Excluding Mistral, the SDs were 0.13 and 0.03. [Figure script](figures/fig1/make_fig1.py)
 
 ![](figures/fig2/fig2_replay.png){fig-alt="Changes in sensitivity by decision and agreement with reported results."}
 
@@ -99,6 +99,18 @@ Fig. 3 shows what the agents reported on the original data. Supplementary Fig. 1
 - On the first dataset (D0), mean sensitivity was 0.54 for runs that maximized F1 and 0.73 for runs that used the default cutoff of 0.5.
 - Asking the smaller models for at least 80% sensitivity raised mean sensitivity from 0.64 to 0.86. Mean specificity fell from 0.84 to 0.64.
 - All 249 completed runs with the added sentence met the target. On a new dataset, 219 of the 249 saved scripts met it again.
+
+# Analysis details
+
+**Simulated data.** Enzymes A and B follow a bivariate normal distribution with SD 0.15 and correlation 0.3. Their means are 0.80 and 0.80 in normal cells, and 1.00 and 0.98 in diseased cells. C is normal (mean 0.9, SD 0.2). D is lognormal (log D has mean log 0.7 and SD 0.3). Neither C nor D is related to disease. A cell falls on plate P3 with probability 0.55 if diseased and 0.26 if normal, and A is 0.05 higher on P3. We then removed 4% of the values of B and of C at random and added four gross errors to A and B.
+
+**Run and seed variation (Fig. 1).** Each run has six sensitivities: the reported value and five from rerunning its code with new seeds. For each agent, a one-way random-effects analysis of variance separated variation between runs from variation between seeds. We averaged the variances over agents and took the square root.
+
+**Baseline (Fig. 2a).** We read each run's decisions from its code; the agents did not record them. The baseline uses the most common choice at each step: enzymes A to D without plate, z-scores, logistic regression with balanced class weights, a cutoff of 0.5 and stratified 5-fold cross-validation. The four gross errors are kept (18 runs kept them and 18 clipped them; we took the simpler option). Missing values are replaced by the median.
+
+**Options shown (Fig. 2a).** We tested every option used by any run. For each decision, the figure shows the one with the largest absolute change in sensitivity from the filled baseline, among options used by at least three runs. "Leave one plate out" means training on two plates and testing on the third, in turn.
+
+**Repeating each run's decisions (Fig. 2b).** We applied each run's seven decisions in our own code and averaged sensitivity over ten splits. Details such as tuning settings and extra features were not repeated, so some differences are expected. For "only the cutoff rule", the other six decisions stay at the baseline.
 
 # All runs
 
